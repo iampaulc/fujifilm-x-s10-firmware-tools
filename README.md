@@ -1,21 +1,24 @@
-# fujifilm-x-s10-firmware-tools
+# Fujifilm X-S10 — Full Firmware Reverse Engineering & Decompilation
 
-Reverse-engineering & Ghidra 12.2 decompilation artifacts for **Fujifilm X-S10** (`FWUP0025.DAT`, v3.17).
+Reverse engineering, unpacking, and **Ghidra 12.2 C decompilation (2 functions)** for the **Fujifilm X-S10** (Unknown, Type 6) — powered by **[open-camera-firmware](https://github.com/iampaulc/open-camera-firmware)** (`open-camera-firmware.mjs`).
 
-> Part of the **[open-camera-firmware](https://github.com/iampaulc/open-camera-firmware)** project.
-> **No proprietary firmware binaries are hosted in this repository.**
+> **No proprietary firmware binaries are hosted in this repository.** Bring your own official `.DAT` update file.
 
-## Firmware Summary
+## Highlights
 
-| Field | Value |
+- **Support Status**: **READ-ONLY (XP5 Signed Setup Envelope)**
+- **Firmware Tested**: `FWUP0025.DAT` (v3.17, 51.08 MB)
+- **SHA-256**: `141e8c3882dd456d3b954fd1dd3681b86e7d001f617dca2fb8d8dfd4f7eede53`
+- **Ghidra 12.2 Decompilation**: **2 functions** exported across 2 executable code stream(s).
+
+---
+
+## Repository Structure
+
+| Path | Description |
 | :--- | :--- |
-| **Camera Model** | Fujifilm **X-S10** |
-| **Processor** | Unknown |
-| **Firmware File** | `FWUP0025.DAT` (v3.17, 51.08 MB) |
-| **Container Type** | Type 6 |
-| **Support Status** | **READ-ONLY (XP5 Signed Setup Envelope)** |
-| **SHA-256** | `141e8c3882dd456d3b954fd1dd3681b86e7d001f617dca2fb8d8dfd4f7eede53` |
-| **Decompiled Functions** | **2** (Ghidra 12.2 Headless) |
+| `decompiled/` | Ghidra 12.2 C decompilation (2 compressed `.c.gz` stream(s)) |
+| `README.md` | Firmware summary, stream map, and quick usage |
 
 ## Executable Code Streams
 
@@ -23,10 +26,9 @@ Reverse-engineering & Ghidra 12.2 decompilation artifacts for **Fujifilm X-S10**
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | `stream_00_0x260274.bin` | `0x260274` | 32-bit | `0x1021000` | `0x12b89e0` | 1 | `decompiled/stream_00_0x260274.c.gz` |
 | `stream_01_0x620274.bin` | `0x620274` | 32-bit | `0x1eaf000` | `0x1ebe588` | 1 | `decompiled/stream_01_0x620274.c.gz` |
+---
 
-## Usage
-
-Inspect or unpack your own official `FWUP0025.DAT` with [open-camera-firmware](https://github.com/iampaulc/open-camera-firmware):
+## Quick Usage
 
 ```bash
 node open-camera-firmware.mjs info FWUP0025.DAT
